@@ -56,3 +56,16 @@
 
 .rental-extra { margin: 16px 0 24px; }
 .rental-extra summary { cursor:pointer; font-size:1rem; margin-bottom:14px; }
+
+/* Hospitality follows the same direct request layout as hardware rental. */
+.hospitality-prices { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin:28px 0; }
+.hospitality-prices .price { margin:0; }
+.hospitality-prices p { margin:8px 0 0; }
+.hospitality-photo { margin:0; }
+.hospitality-photo img { display:block; width:100%; height:auto; }
+.hospitality-photo figcaption { margin-top:12px; font-size:.9rem; color:var(--muted); }
+.hospitality-hero + .landing-details h3 { font-size:1.5rem; margin:24px 0 12px; }
+.hospitality-hero + .landing-details .concept-copy { padding-top:0; }
+
+.hospitality-request-link { display:none; }
+@media(max-width:900px) { .hospitality-request-link { display:inline-block; } }

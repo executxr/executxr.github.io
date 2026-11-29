@@ -2,6 +2,38 @@
 (function () {
   'use strict';
   var copy = [
+    ['Hospitality & professionele hosts', 'Hospitality & professional hosts', 'Accueil et accompagnement VR'],
+    ['Sterke ervaringen', 'Great experiences', 'Les grandes expériences'],
+    ['verdienen sterke hosts.', 'need great hosts.', 'méritent un accueil professionnel.'],
+    ['Een warm welkom, een comfortabele headset en iemand die de ervaring kent. Onze hosts begeleiden uw bezoekers en houden uw VR-evenement in beweging.', 'A warm welcome, a comfortable headset and someone who knows the experience. Our hosts guide your visitors and keep your VR event running smoothly.', 'Un accueil chaleureux, un casque confortable et une personne qui connaît l’expérience. Nos hôtes accompagnent vos visiteurs et assurent le bon déroulement de votre événement VR.'],
+    ['Halve dag (4 uur)', 'Half day (4 hours)', 'Demi-journée (4 heures)'],
+    ['Volledige dag (8 uur)', 'Full day (8 hours)', 'Journée complète (8 heures)'],
+    ['Per host, exclusief btw. Inhoudelijke briefing, voorbereiding en verplaatsingen binnen België inbegrepen.', 'Per host, excluding VAT. Content briefing, preparation and travel within Belgium included.', 'Par hôte, hors TVA. Briefing sur le contenu, préparation et déplacements en Belgique inclus.'],
+    ['Meerdaagse en terugkerende programma’s op aanvraag. Internationale opdrachten worden apart geoffreerd.', 'Multi-day and recurring programmes on request. International deployments quoted separately.', 'Programmes sur plusieurs jours et récurrents sur demande. Interventions internationales sur devis séparé.'],
+    ['Nederlands en Engels. Frans op aanvraag.', 'Dutch and English. French available on request.', 'Néerlandais et anglais. Français disponible sur demande.'],
+    ['Niet zeker hoeveel hosts u nodig hebt? We adviseren op basis van uw headsets, sessieduur en bezoekersstroom.', 'Not sure how many hosts you need? We advise based on your headsets, session length and visitor flow.', 'Vous hésitez sur le nombre d’hôtes ? Nous vous conseillons selon vos casques, la durée des sessions et le flux de visiteurs.'],
+    ['Hosts voor uw volgende evenement', 'Hosts for your next event', 'Des hôtes pour votre prochain événement'],
+    ['Evenementdata of periode', 'Event dates or period', 'Dates ou période de l’événement'],
+    ['Formule', 'Format', 'Formule'],
+    ['Help mij kiezen', 'Help me choose', 'Aidez-moi à choisir'],
+    ['Meerdaags', 'Multi-day', 'Plusieurs jours'],
+    ['Terugkerend programma', 'Recurring programme', 'Programme récurrent'],
+    ['Gewenst aantal hosts', 'Hosts needed', 'Nombre d’hôtes souhaité'],
+    ['(indien bekend)', '(if known)', '(si connu)'],
+    ['Headsets, talen of andere wensen', 'Headsets, languages or other requirements', 'Casques, langues ou autres besoins'],
+    ['Mensen maken de ervaring.', 'People make the experience work.', 'L’humain fait vivre l’expérience.'],
+    ['Van welkom tot overdracht.', 'From welcome to handoff.', 'De l’accueil à la mise en relation.'],
+    ['Ontvangen en installeren', 'Welcome and fit', 'Accueillir et équiper'],
+    ['Stel nieuwe bezoekers op hun gemak. Pas headsets aan, leg de bediening uit en zorg voor hygiëne tussen de sessies.', 'Help first-time visitors feel at ease. Fit headsets, explain the controls and maintain hygiene between sessions.', 'Mettez les nouveaux visiteurs à l’aise. Ajustez les casques, expliquez les commandes et assurez l’hygiène entre les sessions.'],
+    ['Begeleiden en laten doorstromen', 'Guide and keep things moving', 'Accompagner et fluidifier'],
+    ['Begeleid de ervaring, wissel batterijen, los technische problemen op en beheer wachtrijen en sessietiming.', 'Cue the experience, handle battery swaps and technical hiccups, and manage queues and session timing.', 'Guidez l’expérience, changez les batteries, gérez les petits problèmes techniques, les files et le rythme des sessions.'],
+    ['Nabespreken en verbinden', 'Debrief and connect', 'Échanger et créer le contact'],
+    ['Verzamel reacties, nodig uit tot een gesprek en breng bezoekers terug naar uw team. Feedback na het evenement verbetert de volgende inzet.', 'Capture reactions, invite a conversation and hand visitors back to your team. Post-event feedback helps improve the next deployment.', 'Recueillez les réactions, engagez la conversation et remettez les visiteurs en relation avec votre équipe. Les retours après l’événement améliorent les prochaines interventions.'],
+    ['Voorbereid op uw ervaring.', 'Prepared for your experience.', 'Préparés pour votre expérience.'],
+    ['Elke host krijgt een inhoudelijke briefing, een technische walkthrough en een leidraad voor uw opstelling.', 'Every host receives a content briefing, a technical walkthrough and a delivery guide for your setup.', 'Chaque hôte reçoit un briefing sur le contenu, une prise en main technique et un guide d’accompagnement adapté à votre installation.'],
+    ['Uw aanvraag is een beschikbaarheidsvraag. We bevestigen de bezetting, scope en offerte voordat u boekt.', 'Your enquiry is an availability request. We confirm staffing, scope and the quote before booking.', 'Votre demande porte sur la disponibilité. Nous confirmons l’équipe, le périmètre et le devis avant la réservation.'],
+    ['Voeg een professionele host toe', 'Add a professional host', 'Ajoutez un hôte professionnel'],
+    ['VR-headsets huren', 'Rent VR headsets', 'Louer des casques VR'],
     ['Extra gegevens (optioneel)', 'Extra details (optional)', 'Informations complémentaires (facultatif)'],
     ['VR-headsetverhuur', 'VR headset rental', 'Location de casques VR'],
     ['Huur eventklare', 'Rent event-ready', 'Louez des casques'],
@@ -168,6 +200,7 @@
     if (document.querySelector('.offers')) document.querySelector('.offers').setAttribute('aria-label', {nl:'Drie concepten',en:'Three concepts',fr:'Trois concepts'}[lang]);
     if (document.querySelector('#digital-character img, [data-image=digital-character]')) document.querySelector('#digital-character img, [data-image=digital-character]').alt = {nl:'Bezoekers gaan in gesprek met de digitale Mercator op een festival.',en:'Visitors talk with the digital Mercator at a festival.',fr:'Des visiteurs échangent avec Mercator numérique lors d’un festival.'}[lang];
     if (document.querySelector('[data-image=science]')) document.querySelector('[data-image=science]').alt = {nl:'Een interactieve wetenschapsbeleving op een evenement in Birmingham.',en:'An interactive science experience at an event in Birmingham.',fr:'Une expérience scientifique interactive lors d’un événement à Birmingham.'}[lang];
+    if (document.querySelector('[data-image=hospitality]')) document.querySelector('[data-image=hospitality]').alt = {nl:'Hosts helpen bezoekers een interactieve ervaring te ontdekken op een festival.',en:'Hosts help visitors explore an interactive experience at a festival.',fr:'Des hôtes aident les visiteurs à découvrir une expérience interactive lors d’un festival.'}[lang];
     document.querySelectorAll('.lang-btn').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); });
     if (persist) try { localStorage.setItem('executxr-site-lang', lang); } catch (_) {}
   }
