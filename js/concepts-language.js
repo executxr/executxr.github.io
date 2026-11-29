@@ -103,7 +103,8 @@
     if (persist) try { localStorage.setItem('executxr-site-lang', lang); } catch (_) {}
   }
   document.querySelectorAll('.lang-btn').forEach(function (button) { button.addEventListener('click', function () { setLang(button.dataset.lang, true); }); });
-  var initial = 'nl';
+  // Match the homepage and team page for visitors without a saved preference.
+  var initial = 'en';
   try { var saved = localStorage.getItem('executxr-site-lang'); if (['en','nl','fr'].includes(saved)) initial = saved; } catch (_) {}
   setLang(initial, false);
 }());
