@@ -10,3 +10,49 @@
 .journey-facts { padding-left: 22px; margin: 24px 0; }
 .journey-facts li { margin-bottom: 10px; }
 @media (max-width: 760px) { .concept-links { gap: 12px 24px; } .concept-copy { padding-top: 24px; } }
+
+/* Dedicated offer and audience pages keep the site's shared header and fonts. */
+.landing-hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; }
+.landing-hero h1 { font-size:clamp(2.5rem,4vw,4rem); }
+.landing-hero .intro { font-size:1.2rem; }
+.landing-hero .price-note { color:var(--text-on-dark); }
+.landing-hero figure { margin:0; }
+.landing-hero img { display:block; width:100%; height:auto; }
+.landing-hero figcaption { color:var(--text-on-dark); font-size:.875rem; margin-top:14px; }
+.landing-hero figcaption a { text-underline-offset:3px; }
+.back-link { display:inline-block; color:var(--text-on-dark); font-size:1rem; margin-bottom:24px; text-underline-offset:4px; }
+.landing-details,.related-offers,.science-entry { padding-top:64px; padding-bottom:64px; }
+.landing-details>p { max-width:52rem; }
+.landing-details h2,.related-offers h2,.science-entry h2 { font-size:clamp(2rem,3vw,2.8rem); }
+.form-offer { margin:0 0 24px; padding-bottom:16px; border-bottom:1px solid var(--line); font-weight:600; }
+.related-grid,.science-outcomes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; }
+.related-grid>a { border-top:1px solid var(--line); padding-top:20px; text-underline-offset:4px; }
+.related-grid article { min-width:0; }
+.related-grid img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.related-grid h3,.science-outcomes h3 { font-size:1.6rem; }
+.related-grid h3 { margin-bottom:16px; }
+.related-grid .card-price { font-family:var(--font-mono); font-size:1rem; }
+@media(max-width:900px) { .landing-hero { grid-template-columns:1fr; gap:32px; } }
+@media(max-width:760px) { .landing-hero h1 { font-size:40px; } .related-grid,.science-outcomes { grid-template-columns:1fr; gap:32px; } .landing-details,.related-offers,.science-entry { padding-top:44px; padding-bottom:44px; } }
+
+/* Rental is a direct availability request, with the form beside the offer. */
+.rental-layout { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:56px; }
+.rental-layout h1 { font-size:clamp(2.5rem,4vw,4rem); }
+.rental-layout .price { color:var(--paper); font-size:clamp(2rem,3vw,2.6rem); }
+.rental-note,.rental-includes { color:var(--text-on-dark); font-size:1rem; }
+.rental-includes { padding-left:22px; }
+.rental-includes li { margin-bottom:12px; }
+.rental-layout .form-panel { color:var(--ink); }
+.rental-layout .form-panel h2 { font-size:1.75rem; margin-top:0; }
+.rental-layout .form-offer { font-size:1rem; }
+.rental-layout label { margin-bottom:14px; }
+.rental-rates { padding-top:40px; padding-bottom:48px; }
+.rental-rates summary { cursor:pointer; font-weight:600; }
+.rental-rates table { border-collapse:collapse; width:100%; max-width:700px; margin:24px 0; }
+.rental-rates th,.rental-rates td { text-align:left; padding:12px 8px; border-bottom:1px solid var(--line); }
+.rental-rates caption { text-align:left; font-size:1rem; }
+@media(max-width:900px) { .rental-layout { grid-template-columns:1fr; gap:32px; } }
+@media(max-width:760px) { .rental-layout h1 { font-size:40px; } .rental-rates th,.rental-rates td { padding:10px 4px; font-size:.875rem; } }
+
+.rental-extra { margin: 16px 0 24px; }
+.rental-extra summary { cursor:pointer; font-size:1rem; margin-bottom:14px; }

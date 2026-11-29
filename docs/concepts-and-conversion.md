@@ -35,3 +35,23 @@ All public URL slugs are English, independent of the selected content language. 
 Concepts use full-width images ahead of the copy. Existing owned site assets `mercator-kiosk.jpg` and `danone-birmingham.jpg` illustrate the conversation partner and event journey. The Birmingham photo illustrates an event setup; it is not evidence that the pictured setup alone serves hundreds/hour or costs EUR75,000.
 
 `img/rupelmonde-castle-1641.jpg` is the historical illustration from *Flandria Illustrata* (1641), Antonius Sanderus. Source: https://commons.wikimedia.org/wiki/File:Kasteel_Rupelmonde.jpg (original https://upload.wikimedia.org/wikipedia/commons/6/64/Kasteel_Rupelmonde.jpg). Wikimedia marks it public domain (PDM 1.0). The visible caption identifies the artist and year and links to the source; this is not presented as a screenshot of the digital reconstruction. Retrieved 29 November 2026. Existing up-to-15% education/government discount remains scoped to the first two offers; no new third-offer discount is assumed.
+
+### Dedicated landing pages
+
+The overview links to a separate page for each sellable format:
+
+- `/experience-concepts/digital-conversation-partner/`: around EUR10,000.
+- `/experience-concepts/interactive-reconstruction/`: around EUR30,000, with the Rupelmonde example.
+- `/experience-concepts/interactive-event-journey/`: a five-minute event experience from EUR75,000, with setup-dependent throughput.
+
+`/science-communication/` is an audience/application entry point for research groups, universities and science-led organisations. It covers public engagement, research dissemination and communicating complex science; it links to the three formats without inventing a fourth fixed-price package. It is reachable from the homepage's corporate/sector path and the concepts overview.
+
+Each page has distinct canonical/social metadata, the shared header/fonts/language preference, a relevant image and an enquiry form carrying its own stable offer value. New pages are authored in English as the no-JavaScript fallback and support NL/FR through the shared translator. The translator tolerates page-specific sections and updates title/description metadata from the authored page metadata.
+
+HubSpot submissions include the dedicated source URL, sanitized campaign tags and stable enquiry name/offer. Optional conversion pageviews use that page's `/enquiry-received` suffix. Umami continues recording `enquiry_queued` against the actual page only after an accepted form response and with consent. Page attribution does not imply new CRM company associations or proof of a sale.
+
+### VR headset rental
+
+`/vr-headset-rental/` is a direct request form (quantity, dates/period, location and contact details), with the offer beside it. iPads are explicitly excluded at the owner's request. The source of the kit contents, rental prices and terms is the owner-provided product sheet at https://drive.google.com/file/d/1HpaWbQIBTHEbd32UhMgy8tZ3lqowCPaq/view (read 29 November 2026); an unmodified copy is published as `/files/quest-3-rental-kit.pdf`.
+
+Quest 3 512 GB + controllers, BoboVR S3 Pro strap, B100 battery and C3 case; EUR99 per kit/week excluding VAT; one-week minimum. The source's committed-duration tiers are 4 weeks/EUR74.25, 13/EUR49.50, 26/EUR39.60, 52/EUR29.70 per kit/week excluding VAT. The site does not promise live stock, instant booking or a specific delivery date. Delivery, on-site setup and content loading are add-ons; deposit/insurance may apply. Technical support and defect replacement are included per the sheet. Quantity, dates and location are sent to HubSpot in the submission message, never to aggregate analytics.

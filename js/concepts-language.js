@@ -2,6 +2,63 @@
 (function () {
   'use strict';
   var copy = [
+    ['Extra gegevens (optioneel)', 'Extra details (optional)', 'Informations complémentaires (facultatif)'],
+    ['VR-headsetverhuur', 'VR headset rental', 'Location de casques VR'],
+    ['Huur eventklare', 'Rent event-ready', 'Louez des casques'],
+    ['Quest 3-headsets.', 'Quest 3 headsets.', 'Quest 3 prêts à l’emploi.'],
+    ['€99 per kit per week', '€99 per kit per week', '99 € par kit et par semaine'],
+    ['Exclusief btw. Minimale huurperiode: één week.', 'Excluding VAT. Minimum rental: one week.', 'Hors TVA. Location minimale : une semaine.'],
+    ['Een complete, geconfigureerde VR-kit voor uw evenement, demonstratie of training.', 'A complete, configured VR kit for your event, demonstration or training.', 'Un kit VR complet et configuré pour votre événement, démonstration ou formation.'],
+    ['Meta Quest 3 (512 GB) met controllers', 'Meta Quest 3 (512 GB) with controllers', 'Meta Quest 3 (512 Go) avec contrôleurs'],
+    ['BoboVR S3 Pro-hoofdband, B100-batterij en C3-draagkoffer', 'BoboVR S3 Pro head strap, B100 battery and C3 carry case', 'Sangle BoboVR S3 Pro, batterie B100 et mallette C3'],
+    ['Voorbereid en getest, met technische ondersteuning en vervanging bij defecten', 'Prepared and tested, with technical support and replacement for defects', 'Préparé et testé, avec assistance technique et remplacement en cas de défaut'],
+    ['Levering, installatie ter plaatse en content laden zijn aanvullend beschikbaar. Een waarborg of verzekering kan van toepassing zijn.', 'Delivery, on-site setup and content loading are available as add-ons. A deposit or insurance may apply.', 'Livraison, installation sur place et chargement de contenus sont disponibles en supplément. Une caution ou une assurance peut être requise.'],
+    ['Bekijk de volledige productfiche (PDF)', 'View the full product sheet (PDF)', 'Consulter la fiche produit complète (PDF)'],
+    ['Hoeveel headsets, en wanneer?', 'How many headsets, and when?', 'Combien de casques, et quand ?'],
+    ['Vraag beschikbaarheid aan. We bevestigen uw aanvraag met een offerte.', 'Request availability. We will confirm your request with a quote.', 'Demandez la disponibilité. Nous confirmerons votre demande par un devis.'],
+    ['Geschat aantal headsets', 'Estimated number of headsets', 'Nombre estimé de casques'],
+    ['Data of huurperiode', 'Dates or rental period', 'Dates ou période de location'],
+    ['Locatie of stad', 'Venue or city', 'Lieu ou ville'],
+    ['Applicatie, ervaring of extra wensen', 'Application, experience or other requirements', 'Application, expérience ou autres besoins'],
+    ['Vraag beschikbaarheid', 'Request availability', 'Demander la disponibilité'],
+    ['Tarieven voor langere huurperiodes', 'Rates for longer rentals', 'Tarifs pour les locations plus longues'],
+    ['Per kit, per week, exclusief btw', 'Per kit, per week, excluding VAT', 'Par kit, par semaine, hors TVA'],
+    ['Minimumverbintenis', 'Minimum commitment', 'Engagement minimum'],
+    ['Korting', 'Discount', 'Réduction'],
+    ['Weekprijs', 'Weekly rate', 'Tarif hebdomadaire'],
+    ['1 week', '1 week', '1 semaine'], ['4 weken', '4 weeks', '4 semaines'], ['13 weken', '13 weeks', '13 semaines'], ['26 weken', '26 weeks', '26 semaines'], ['52 weken', '52 weeks', '52 semaines'],
+    ['Het tarief hangt af van de minimale vastgelegde huurduur en wordt bij ondertekening voor de volledige huurperiode vastgelegd.', 'The rate depends on the minimum committed duration and is fixed for the full rental period at contract signature.', 'Le tarif dépend de la durée minimale engagée et est fixé pour toute la période de location à la signature du contrat.'],
+    ['Uw aanvraag is geen bevestigde boeking. We bevestigen beschikbaarheid, prijs, levering of afhaling en retourvoorwaarden voordat u beslist.', 'Your request is not a confirmed booking. We confirm availability, price, delivery or collection and return terms before you decide.', 'Votre demande ne constitue pas une réservation confirmée. Nous confirmons disponibilité, prix, livraison ou retrait et conditions de retour avant votre décision.'],
+    ['Ook een interactieve ervaring nodig?', 'Need an interactive experience too?', 'Besoin aussi d’une expérience interactive ?'],
+    ['Uw aanvraag is ontvangen. We nemen contact op om de beschikbaarheid en uw offerte te bevestigen.', 'Your request has been received. We will contact you to confirm availability and your quote.', 'Votre demande a été reçue. Nous vous contacterons pour confirmer la disponibilité et votre devis.'],
+    ['Alle concepten', 'All concepts', 'Tous les concepts'],
+    ['Bekijk ook', 'Explore more', 'À découvrir aussi'],
+    ['Ontdek dit concept', 'Explore this concept', 'Découvrez ce concept'],
+    ['Past dit bij uw publiek?', 'Is this right for your audience?', 'Est-ce adapté à votre public ?'],
+    ['voor onderwijs en overheid.', 'for education and government.', 'pour l’enseignement et le secteur public.'],
+    ['Wetenschapscommunicatie', 'Science communication', 'Communication scientifique'],
+    ['Maak complexe wetenschap', 'Make complex science', 'Rendez les sciences complexes'],
+    ['begrijpelijk en tastbaar.', 'understandable and tangible.', 'compréhensibles et concrètes.'],
+    ['Laat mensen uw onderzoek ontdekken, vragen stellen en zelf ervaren waarom het ertoe doet. Voor onderzoeksgroepen, universiteiten en organisaties met een wetenschappelijk verhaal.', 'Let people discover your research, ask questions and experience why it matters. For research groups, universities and organisations with a scientific story to tell.', 'Permettez au public de découvrir vos recherches, de poser des questions et de comprendre leur importance. Pour les équipes de recherche, universités et organisations porteuses d’un récit scientifique.'],
+    ['Bespreek uw wetenschappelijke verhaal', 'Discuss your science story', 'Parlons de votre récit scientifique'],
+    ['Een wetenschappelijk verhaal als interactieve evenementenbeleving.', 'A scientific story brought to life as an interactive event experience.', 'Un récit scientifique mis en scène dans une expérience événementielle interactive.'],
+    ['Van onderzoek naar begrip.', 'From research to understanding.', 'De la recherche à la compréhension.'],
+    ['Bereik het publiek dat voor uw onderzoek telt: burgers, leerlingen, professionals, beleidsmakers of mogelijke partners. We beginnen bij wat zij moeten begrijpen en onthouden.', 'Reach the people who matter to your research: the public, students, professionals, policymakers or potential partners. We start with what they need to understand and remember.', 'Touchez les publics qui comptent pour vos recherches : citoyens, élèves, professionnels, décideurs ou partenaires potentiels. Nous partons de ce qu’ils doivent comprendre et retenir.'],
+    ['Publiekswerking', 'Public engagement', 'Médiation scientifique'],
+    ['Maak een complex onderwerp toegankelijk op een open dag, in een museum of tijdens een wetenschapsfestival.', 'Make a complex subject accessible at an open day, in a museum or at a science festival.', 'Rendez un sujet complexe accessible lors de portes ouvertes, dans un musée ou pendant un festival scientifique.'],
+    ['Onderzoek delen', 'Research dissemination', 'Diffusion de la recherche'],
+    ['Geef onderzoeksresultaten een vorm die uitnodigt tot vragen en gesprekken met professionals, partners en beleidsmakers.', 'Present research findings in a way that invites questions and conversations with professionals, partners and policymakers.', 'Présentez les résultats de recherche sous une forme qui invite aux questions et aux échanges avec les professionnels, partenaires et décideurs.'],
+    ['Een boodschap die blijft', 'A message that stays', 'Un message qui reste'],
+    ['Stem inhoud en interactie af met uw experts. Bepaal vooraf wat u wilt meten, zoals bereik, betrokkenheid of begrip.', 'Shape the content and interaction with your experts. Agree in advance what to measure, such as reach, engagement or understanding.', 'Construisez le contenu et les interactions avec vos experts. Définissez au préalable ce que vous souhaitez mesurer : portée, engagement ou compréhension.'],
+    ['Kies de vorm die past.', 'Choose the format that fits.', 'Choisissez le format adapté.'],
+    ['Wetenschapscommunicatie is het doel. De juiste vorm hangt af van uw boodschap, publiek en locatie.', 'Science communication is the goal. The right format depends on your message, audience and setting.', 'La communication scientifique est l’objectif. Le format dépend de votre message, de votre public et du lieu.'],
+    ['Laat bezoekers vragen stellen aan een digitaal personage over uw onderwerp.', 'Let visitors ask a digital character questions about your subject.', 'Laissez les visiteurs interroger un personnage numérique sur votre sujet.'],
+    ['Maak een plek of omgeving digitaal toegankelijk en verkenbaar.', 'Make a place or environment digitally accessible and explorable.', 'Rendez un lieu ou un environnement accessible et explorable grâce au numérique.'],
+    ['Laat een groot evenementenpubliek uw verhaal in vijf minuten beleven.', 'Let a large event audience experience your story in five minutes.', 'Faites vivre votre récit en cinq minutes à un large public événementiel.'],
+    ['Vertel ons welk onderzoek of wetenschappelijk onderwerp u wilt delen, met wie en wanneer.', 'Tell us which research or scientific subject you want to share, with whom and when.', 'Dites-nous quelles recherches ou quel sujet scientifique vous souhaitez partager, avec qui et quand.'],
+    ['Een wetenschappelijk verhaal te vertellen?', 'Have a scientific story to tell?', 'Un récit scientifique à partager ?'],
+    ['Ontdek hoe deze formats uw onderzoek begrijpelijk en tastbaar maken.', 'Discover how these formats make your research understandable and tangible.', 'Découvrez comment ces formats rendent vos recherches compréhensibles et concrètes.'],
+    ['Ontdek wetenschapscommunicatie', 'Explore science communication', 'Découvrez la communication scientifique'],
     ['Gesprekspartner', 'Conversation partner', 'Personnage numérique'],
     ['Reconstructie', 'Reconstruction', 'Reconstitution'],
     ['Interactieve reis', 'Interactive journey', 'Parcours interactif'],
@@ -79,10 +136,15 @@
     ['Uw aanvraag is ontvangen. We nemen contact op om uw idee te bespreken.', 'Your enquiry has been received. We will contact you to discuss your idea.', 'Votre demande a été reçue. Nous vous contacterons pour discuter de votre idée.'],
     ['Privacyvoorkeuren', 'Privacy preferences', 'Préférences de confidentialité']
   ];
-  var byText = new Map(copy.map(function (row) { return [row[0], row]; }));
+  // Accept any authored display language while keeping field values unchanged.
+  var byText = new Map();
+  copy.forEach(function (row) { row.forEach(function (text) { byText.set(text, row); }); });
+  var pageMetaElement = document.getElementById('concept-page-meta');
+  var pageMeta = pageMetaElement ? JSON.parse(pageMetaElement.textContent) : null;
   var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   var nodes = [], node;
   while ((node = walker.nextNode())) {
+    if (node.parentElement.closest('script, style')) continue;
     var row = byText.get(node.textContent.trim());
     if (row) nodes.push({ node: node, row: row, space: node.textContent.match(/^(\s*)[\s\S]*?(\s*)$/) });
   }
@@ -92,13 +154,20 @@
     nodes.forEach(function (item) { item.node.textContent = item.space[1] + item.row[column] + item.space[2]; });
     document.documentElement.lang = lang;
     document.title = {nl:'Maak uw verhaal beleefbaar | ExecutXR',en:'Bring your story to life | ExecutXR',fr:'Donnez vie à votre récit | ExecutXR'}[lang];
+    if (pageMeta && pageMeta[lang]) {
+      document.title = pageMeta[lang][0];
+      document.querySelector('meta[name="description"]').content = pageMeta[lang][1];
+      document.querySelector('meta[property="og:title"]').content = pageMeta[lang][0];
+      document.querySelector('meta[property="og:description"]').content = pageMeta[lang][1];
+    }
     document.querySelector('.nav').setAttribute('aria-label', {nl:'Hoofdnavigatie',en:'Main navigation',fr:'Navigation principale'}[lang]);
     document.querySelector('.lang-switch').setAttribute('aria-label', {nl:'Taal',en:'Language',fr:'Langue'}[lang]);
-    document.querySelector('.concept-links').setAttribute('aria-label', {nl:'Kies een concept',en:'Choose a concept',fr:'Choisissez un concept'}[lang]);
-    document.querySelector('#interactive-reconstruction img').alt = {nl:'Historische prent van het kasteel van Rupelmonde, met torens en een slotgracht.',en:'Historical illustration of Rupelmonde Castle with towers and a moat.',fr:'Illustration historique du château de Rupelmonde, avec ses tours et ses douves.'}[lang];
-    document.querySelector('#interactive-journey img').alt = {nl:'Bezoekers beleven een interactieve VR-installatie op een evenement in Birmingham.',en:'Visitors experience an interactive VR installation at an event in Birmingham.',fr:'Des visiteurs découvrent une installation VR interactive lors d’un événement à Birmingham.'}[lang];
-    document.querySelector('.offers').setAttribute('aria-label', {nl:'Drie concepten',en:'Three concepts',fr:'Trois concepts'}[lang]);
-    document.querySelector('.concept img').alt = {nl:'Bezoekers gaan in gesprek met de digitale Mercator op een festival.',en:'Visitors talk with the digital Mercator at a festival.',fr:'Des visiteurs échangent avec Mercator numérique lors d’un festival.'}[lang];
+    if (document.querySelector('.concept-links')) document.querySelector('.concept-links').setAttribute('aria-label', {nl:'Kies een concept',en:'Choose a concept',fr:'Choisissez un concept'}[lang]);
+    if (document.querySelector('#interactive-reconstruction img, [data-image=interactive-reconstruction]')) document.querySelector('#interactive-reconstruction img, [data-image=interactive-reconstruction]').alt = {nl:'Historische prent van het kasteel van Rupelmonde, met torens en een slotgracht.',en:'Historical illustration of Rupelmonde Castle with towers and a moat.',fr:'Illustration historique du château de Rupelmonde, avec ses tours et ses douves.'}[lang];
+    if (document.querySelector('#interactive-journey img, [data-image=interactive-journey]')) document.querySelector('#interactive-journey img, [data-image=interactive-journey]').alt = {nl:'Bezoekers beleven een interactieve VR-installatie op een evenement in Birmingham.',en:'Visitors experience an interactive VR installation at an event in Birmingham.',fr:'Des visiteurs découvrent une installation VR interactive lors d’un événement à Birmingham.'}[lang];
+    if (document.querySelector('.offers')) document.querySelector('.offers').setAttribute('aria-label', {nl:'Drie concepten',en:'Three concepts',fr:'Trois concepts'}[lang]);
+    if (document.querySelector('#digital-character img, [data-image=digital-character]')) document.querySelector('#digital-character img, [data-image=digital-character]').alt = {nl:'Bezoekers gaan in gesprek met de digitale Mercator op een festival.',en:'Visitors talk with the digital Mercator at a festival.',fr:'Des visiteurs échangent avec Mercator numérique lors d’un festival.'}[lang];
+    if (document.querySelector('[data-image=science]')) document.querySelector('[data-image=science]').alt = {nl:'Een interactieve wetenschapsbeleving op een evenement in Birmingham.',en:'An interactive science experience at an event in Birmingham.',fr:'Une expérience scientifique interactive lors d’un événement à Birmingham.'}[lang];
     document.querySelectorAll('.lang-btn').forEach(function (button) { button.setAttribute('aria-pressed', String(button.dataset.lang === lang)); });
     if (persist) try { localStorage.setItem('executxr-site-lang', lang); } catch (_) {}
   }
