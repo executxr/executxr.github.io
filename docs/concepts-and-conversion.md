@@ -4,6 +4,7 @@ Public page: `/experience-concepts/`, linked from the homepage in EN/NL/FR navig
 
 - Digital conversation concept: indicative EUR10,000.
 - Interactive reconstruction, with Rupelmonde Castle as example: indicative EUR30,000. This is an example budget, not the historical project's price.
+- Interactive event journey: from EUR75,000; a five-minute experience deployable at events, scalable to hundreds of visitors/hour depending on simultaneous participants, setup and changeover time. Confirm capacity and deployment scope in the quote.
 - Education/government: up to15% discount on either concept, confirmed in the quote.
 - Scope, installation, recurring costs, tax and timing are determined in the quote. No fixed delivery or all-inclusive package is promised.
 
@@ -28,3 +29,9 @@ The homepage, team page and concept landing page share `/css/site-header.css` fo
 The concept page supports EN/NL/FR through `js/concepts-language.js`, using the existing `executxr-site-lang` preference. Its select options retain stable Dutch CRM values across languages; the form records the consent wording actually displayed. Prices, HubSpot destination and consent-gated analytics are unchanged.
 
 All public URL slugs are English, independent of the selected content language. The former `/beleef-uw-verhaal/` address remains a static HTML/JavaScript redirect to `/experience-concepts/`; GitHub Pages does not provide a configurable server-side 301 for this path. JavaScript preserves query parameters and maps the previous `#concepten` bookmark to `#concepts`; without JavaScript, refresh/link fallback opens the new canonical page.
+
+### Concept imagery
+
+Concepts use full-width images ahead of the copy. Existing owned site assets `mercator-kiosk.jpg` and `danone-birmingham.jpg` illustrate the conversation partner and event journey. The Birmingham photo illustrates an event setup; it is not evidence that the pictured setup alone serves hundreds/hour or costs EUR75,000.
+
+`img/rupelmonde-castle-1641.jpg` is the historical illustration from *Flandria Illustrata* (1641), Antonius Sanderus. Source: https://commons.wikimedia.org/wiki/File:Kasteel_Rupelmonde.jpg (original https://upload.wikimedia.org/wikipedia/commons/6/64/Kasteel_Rupelmonde.jpg). Wikimedia marks it public domain (PDM 1.0). The visible caption identifies the artist and year and links to the source; this is not presented as a screenshot of the digital reconstruction. Retrieved 29 November 2026. Existing up-to-15% education/government discount remains scoped to the first two offers; no new third-offer discount is assumed.
