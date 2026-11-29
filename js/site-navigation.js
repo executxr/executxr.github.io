@@ -6,9 +6,9 @@
   var toggle=header.querySelector('.nav-toggle');
   var groups=Array.from(header.querySelectorAll('.nav-group'));
   var copy={
-    en:{menu:'Menu',close:'Close',experiences:'Experiences',services:'Services',overview:'All concepts',conversation:'Digital conversation partner',reconstruction:'Interactive reconstruction',journey:'Interactive event journey',science:'Science communication',rental:'VR headset rental',hospitality:'Hospitality & hosts',method:'How we work',about:'About',contact:'Contact',navigation:'Main navigation',language:'Language',home:'ExecutXR home'},
-    nl:{menu:'Menu',close:'Sluiten',experiences:'Ervaringen',services:'Diensten',overview:'Alle concepten',conversation:'Digitale gesprekspartner',reconstruction:'Interactieve reconstructie',journey:'Interactieve evenementenreis',science:'Wetenschapscommunicatie',rental:'VR-headsetverhuur',hospitality:'Hospitality & hosts',method:'Werkwijze',about:'Over ons',contact:'Contact',navigation:'Hoofdnavigatie',language:'Taal',home:'ExecutXR home'},
-    fr:{menu:'Menu',close:'Fermer',experiences:'Expériences',services:'Services',overview:'Tous les concepts',conversation:'Personnage numérique',reconstruction:'Reconstitution interactive',journey:'Parcours événementiel interactif',science:'Communication scientifique',rental:'Location de casques VR',hospitality:'Accueil & accompagnement',method:'Méthode',about:'À propos',contact:'Contact',navigation:'Navigation principale',language:'Langue',home:'Accueil ExecutXR'}
+    en:{menu:'Menu',close:'Close',applications:'Applications',heritage:'Heritage & collections',experiences:'Experiences',services:'Services',overview:'All concepts',conversation:'Digital conversation partner',reconstruction:'Interactive reconstruction',journey:'Interactive event journey',science:'Science communication',rental:'VR headset rental',hospitality:'Hospitality & hosts',method:'How we work',about:'About',contact:'Contact',navigation:'Main navigation',language:'Language',home:'ExecutXR home'},
+    nl:{menu:'Menu',close:'Sluiten',applications:'Toepassingen',heritage:'Erfgoed & collecties',experiences:'Ervaringen',services:'Diensten',overview:'Alle concepten',conversation:'Digitale gesprekspartner',reconstruction:'Interactieve reconstructie',journey:'Interactieve evenementenreis',science:'Wetenschapscommunicatie',rental:'VR-headsetverhuur',hospitality:'Hospitality & hosts',method:'Werkwijze',about:'Over ons',contact:'Contact',navigation:'Hoofdnavigatie',language:'Taal',home:'ExecutXR home'},
+    fr:{menu:'Menu',close:'Fermer',applications:'Applications',heritage:'Patrimoine & collections',experiences:'Expériences',services:'Services',overview:'Tous les concepts',conversation:'Personnage numérique',reconstruction:'Reconstitution interactive',journey:'Parcours événementiel interactif',science:'Communication scientifique',rental:'Location de casques VR',hospitality:'Accueil & accompagnement',method:'Méthode',about:'À propos',contact:'Contact',navigation:'Navigation principale',language:'Langue',home:'Accueil ExecutXR'}
   };
   function translate(){
     var t=copy[document.documentElement.lang]||copy.en;
@@ -51,6 +51,6 @@
   }
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   window.addEventListener('hashchange',markCurrent);
-  window.matchMedia('(max-width:900px)').addEventListener('change',closeMenu);
+  window.matchMedia('(max-width:1100px)').addEventListener('change',closeMenu);
   header.setAttribute('data-nav-ready','');translate();markCurrent();
 }());

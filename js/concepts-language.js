@@ -2,6 +2,22 @@
 (function () {
   'use strict';
   var copy = [
+    ["Erfgoed & collecties", "Heritage & collections", "Patrimoine & collections"],
+    ["Breng verborgen verhalen", "Bring hidden stories", "Faites découvrir"],
+    ["naar een breed publiek.", "to a wider audience.", "des histoires méconnues."],
+    ["Uw collectie bevat meer dan u kunt tentoonstellen. Maak objecten in het depot, archiefmateriaal en verdwenen plekken toegankelijk met interactieve ervaringen.", "Your collection holds more than you can display. Help people discover objects in storage, archive material and places that no longer exist through interactive experiences.", "Votre collection dépasse ce que vous pouvez exposer. Faites découvrir les objets en réserve, les archives et les lieux disparus grâce à des expériences interactives."],
+    ["Bespreek uw collectie", "Discuss your collection", "Parlons de votre collection"],
+    ["Voorbij de vitrines.", "Beyond the display cases.", "Au-delà des vitrines."],
+    ["Voor musea, erfgoedsites, archieven en collectiebeheerders die hun verhalen met meer mensen willen delen.", "For museums, heritage sites, archives and collection teams who want to share their stories with more people.", "Pour les musées, sites patrimoniaux, archives et équipes de conservation qui souhaitent partager leurs récits avec un public plus large."],
+    ["Open het depot", "Open up the stores", "Ouvrir les réserves"],
+    ["Maak een selectie van objecten die zelden te zien zijn. Laat bezoekers details verkennen en ontdekken waarom ze ertoe doen, zonder alles fysiek te moeten tentoonstellen.", "Select objects that are rarely seen. Let visitors explore their details and discover why they matter, without having to put everything on physical display.", "Sélectionnez des objets rarement montrés. Laissez les visiteurs en explorer les détails et découvrir leur importance sans devoir tout exposer physiquement."],
+    ["Maak het verhaal toegankelijk", "Make the story accessible", "Rendre le récit accessible"],
+    ["Verbind objecten met mensen, plekken en het dagelijks leven. Geef nieuwsgierige bezoekers een ingang, ook zonder voorkennis.", "Connect objects with people, places and everyday life. Give curious visitors a way in, even without prior knowledge.", "Reliez les objets aux personnes, aux lieux et à la vie quotidienne. Offrez une porte d’entrée aux visiteurs curieux, même sans connaissances préalables."],
+    ["Bereik mensen buiten uw muren", "Reach beyond your walls", "Toucher un public hors les murs"],
+    ["Breng een selectie naar scholen, bibliotheken of evenementen. Werk samen met uw collectie-experts aan context, beeldrechten en een passende presentatie.", "Take a selection to schools, libraries or events. Work with your collection experts on context, image rights and an appropriate presentation.", "Présentez une sélection dans les écoles, bibliothèques ou événements. Travaillez avec vos spécialistes sur le contexte, les droits des images et une présentation adaptée."],
+    ["Uw collectie bepaalt het verhaal. Het format volgt uw publiek, materiaal en locatie.", "Your collection shapes the story. The format follows your audience, material and setting.", "Votre collection donne forme au récit. Le format dépend de votre public, de vos ressources et du lieu."],
+    ["Vertel ons welke collectie of erfgoedplek u toegankelijk wilt maken, voor wie en wanneer.", "Tell us which collection or heritage site you want to open up, who you want to reach and when.", "Dites-nous quelle collection ou quel site patrimonial vous souhaitez faire découvrir, à quel public et quand."],
+
     ['Optioneel: tweedelijns technische ondersteuning. Scope en beschikbaarheid worden in uw offerte vastgelegd.', 'Optional: second-line technical support, with scope and availability agreed in your quote.', 'En option : assistance technique de deuxième niveau, avec périmètre et disponibilité définis dans votre devis.'],
     ['Tweedelijns technische ondersteuning toevoegen (optioneel)', 'Add second-line technical support (optional)', 'Ajouter une assistance technique de deuxième niveau (facultatif)'],
     ['Voor problemen die escalatie vragen, kunt u tweedelijns technische ondersteuning aan uw hostingaanvraag toevoegen.', 'For issues that need escalation, second-line technical support can be added to your hosting request.', 'Pour les problèmes nécessitant une escalade, vous pouvez ajouter une assistance technique de deuxième niveau à votre demande d’accompagnement.'],

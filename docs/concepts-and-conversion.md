@@ -68,6 +68,12 @@ Owner clarification: in addition to the included briefing/preparation, second-li
 
 ### Shared navigation
 
-Primary navigation groups the three offers under Experiences and science communication, rental and hospitality under Services, with direct How we work, About and Contact links. The compact mobile header opens the same navigation and language controls. Disclosures use native details/summary; JavaScript adds single-open behaviour, outside-click/Escape handling, current-page highlighting and mobile expansion. Without JavaScript, links remain available.
+Primary navigation groups the three formats under Experiences, science communication and heritage under Applications, and rental and hospitality under Services, with direct How we work, About and Contact links. The compact mobile header opens the same navigation and language controls. Disclosures use native details/summary; JavaScript adds single-open behaviour, outside-click/Escape handling, current-page highlighting and mobile expansion. Without JavaScript, links remain available.
 
 Edit `_includes/site-header.html` for markup, `css/site-header.css` for styling and `js/site-navigation.js` for interaction/navigation labels. Run `python3 scripts/sync-site-header.py` to update the static marketing pages, then `python3 scripts/sync-site-header.py --check`. The shared script observes the page's existing language selection rather than introducing a separate preference.
+
+## Application areas
+
+Navigation separates formats (Experiences), audience needs (Applications) and practical delivery support (Services). Applications contains science communication and `/heritage-collections/`; Services contains only headset rental and hospitality. “Applications” is the current working label and can change without changing the page URLs.
+
+The heritage page focuses on stored collections, archive material, wider audiences and outreach beyond museum walls. It does not assert a universal 95% storage figure: this varies by collection. Existing sourced Rupelmonde illustration retains its attribution. Its enquiry uses the shared consent-gated HubSpot form and analytics, with a stable Heritage and collections source label.
