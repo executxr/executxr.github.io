@@ -97,8 +97,8 @@
     var data=new FormData(form),path=safePath();
     var enquiryName=document.body.dataset.enquiryName||'Experience concepts';
     var details=['ExecutXR — '+enquiryName,'Concept: '+data.get('concept'),'Organisatie: '+data.get('organisation'),'Bron: '+path,'','Vraag: '+(data.get('message')||'(niet ingevuld)')].join('\n');
-    [['rental_quantity','Headsets'],['rental_dates','Dates / period'],['rental_location','Location']].forEach(function(field){
-      if(data.has(field[0])) details+='\n'+field[1]+': '+String(data.get(field[0])).trim();
+    [['rental_quantity','Headsets'],['rental_dates','Dates / period'],['rental_location','Location'],['hospitality_dates','Event dates / period'],['hospitality_location','Venue / city'],['hospitality_format','Hosting format'],['hospitality_hosts','Hosts requested']].forEach(function(field){
+      if(data.has(field[0])&&String(data.get(field[0])).trim()) details+='\n'+field[1]+': '+String(data.get(field[0])).trim();
     });
     var context={pageUri:location.origin+path,pageName:'ExecutXR — '+enquiryName};
     var cookie=document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
