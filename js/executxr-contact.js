@@ -97,13 +97,13 @@
     var data=new FormData(form),path=safePath();
     var enquiryName=document.body.dataset.enquiryName||'Experience concepts';
     var details=['ExecutXR — '+enquiryName,'Concept: '+data.get('concept'),'Organisatie: '+data.get('organisation'),'Bron: '+path,'','Vraag: '+(data.get('message')||'(niet ingevuld)')].join('\n');
-    [['rental_quantity','Headsets'],['rental_dates','Dates / period'],['rental_location','Location'],['hospitality_dates','Event dates / period'],['hospitality_location','Venue / city'],['hospitality_format','Hosting format'],['hospitality_hosts','Hosts requested']].forEach(function(field){
+    [['rental_quantity','Headsets'],['rental_dates','Dates / period'],['rental_location','Location'],['hospitality_dates','Event dates / period'],['hospitality_location','Venue / city'],['hospitality_format','Hosting format'],['hospitality_hosts','Hosts requested'],['hospitality_second_line','Second-line technical support']].forEach(function(field){
       if(data.has(field[0])&&String(data.get(field[0])).trim()) details+='\n'+field[1]+': '+String(data.get(field[0])).trim();
     });
     var context={pageUri:location.origin+path,pageName:'ExecutXR — '+enquiryName};
     var cookie=document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
     if(allowed()&&cookie)context.hutk=cookie[1];
-    var payload={fields:['email','firstname','lastname'].map(function(name){return {objectTypeId:'0-1',name:name,value:String(data.get(name)).trim()};}).concat([{objectTypeId:'0-1',name:'message',value:details}]),context:context,legalConsentOptions:{consent:{consentToProcess:true,text:form.querySelector('.check span').textContent,communications:[]}}};
+    var payload={fields:['email','firstname','lastname'].map(function(name){return {objectTypeId:'0-1',name:name,value:String(data.get(name)).trim()};}).concat([{objectTypeId:'0-1',name:'message',value:details}]),context:context,legalConsentOptions:{consent:{consentToProcess:true,text:form.elements.processing.closest('label').querySelector('span').textContent,communications:[]}}};
     try{
       var response=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/25692968/6025e8f6-452b-407d-b99f-daebe68a4809',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error('http-'+response.status);
