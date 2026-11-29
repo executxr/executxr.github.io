@@ -65,3 +65,9 @@ Rates are EUR349 for four hours and EUR599 for eight hours, per host excluding V
 The direct form captures event dates, venue, booking format and optional host count, plus contact details and optional requirements. Unknown host count is allowed. These fields join the existing HubSpot message alongside the specific page/offer; consent-gated aggregate analytics receives no submitted details. The supplied public-asset photo illustrates hosts at a live experience. Other product/package offers mentioned in the source fiche are not newly advertised by this change.
 
 Owner clarification: in addition to the included briefing/preparation, second-line technical support is optional. The page offers an unchecked request checkbox; scope and availability are agreed in the quote, with no invented price, response time or coverage promise. Selected requests are recorded in the HubSpot message. Processing consent is read specifically from the processing checkbox label, independently of optional service checkboxes.
+
+### Shared navigation
+
+Primary navigation groups the three offers under Experiences and science communication, rental and hospitality under Services, with direct How we work, About and Contact links. The compact mobile header opens the same navigation and language controls. Disclosures use native details/summary; JavaScript adds single-open behaviour, outside-click/Escape handling, current-page highlighting and mobile expansion. Without JavaScript, links remain available.
+
+Edit `_includes/site-header.html` for markup, `css/site-header.css` for styling and `js/site-navigation.js` for interaction/navigation labels. Run `python3 scripts/sync-site-header.py` to update the static marketing pages, then `python3 scripts/sync-site-header.py --check`. The shared script observes the page's existing language selection rather than introducing a separate preference.

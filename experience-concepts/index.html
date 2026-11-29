@@ -16,26 +16,44 @@
 <link rel="stylesheet" href="/css/site-header.css">
 <script defer src="/js/concepts-language.js"></script>
 <script defer src="/js/executxr-contact.js"></script>
+<script defer src="/js/site-navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Naar de inhoud</a>
 <header class="site-header">
   <div class="container bar">
-    <a href="/#top" class="wordmark">executxr</a>
-    <nav class="nav" aria-label="Hoofdnavigatie" data-i18n-label="navLabel">
-      <a href="/#paths" data-i18n="navPaths">Drie paden</a>
-      <a href="/#method" data-i18n="navMethod">Werkwijze</a>
-      <a href="/who-we-are/" data-i18n="navTeam">Met wie u werkt</a>
-      <a href="/experience-concepts/" aria-current="page" data-i18n="navConcepts">Bekijk de concepten</a>
-      <a href="/#start" data-i18n="navStart">Start</a>
-    </nav>
-    <div class="header-right">
-      <div class="lang-switch" role="group" aria-label="Taal" data-i18n-label="langLabel">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN<span class="lang-underline"></span></button>
-        <button type="button" class="lang-btn" data-lang="nl" aria-pressed="true">NL<span class="lang-underline"></span></button>
-        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR<span class="lang-underline"></span></button>
+    <a href="/" class="wordmark" aria-label="ExecutXR home">executxr</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span class="menu-icon" aria-hidden="true"></span><span data-nav-label="menu">Menu</span></button>
+    <div class="header-menu" id="site-navigation">
+      <nav class="nav" aria-label="Main navigation">
+        <details class="nav-group">
+          <summary><span data-nav-label="experiences">Experiences</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+          <div class="nav-panel">
+            <a href="/experience-concepts/" class="nav-overview" data-nav-label="overview">All concepts</a>
+            <a href="/experience-concepts/digital-conversation-partner/" data-nav-label="conversation">Digital conversation partner</a>
+            <a href="/experience-concepts/interactive-reconstruction/" data-nav-label="reconstruction">Interactive reconstruction</a>
+            <a href="/experience-concepts/interactive-event-journey/" data-nav-label="journey">Interactive event journey</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary><span data-nav-label="services">Services</span><span class="nav-chevron" aria-hidden="true"></span></summary>
+          <div class="nav-panel">
+            <a href="/science-communication/" data-nav-label="science">Science communication</a>
+            <a href="/vr-headset-rental/" data-nav-label="rental">VR headset rental</a>
+            <a href="/hospitality/" data-nav-label="hospitality">Hospitality &amp; hosts</a>
+          </div>
+        </details>
+        <a href="/#method" data-nav-label="method">How we work</a>
+        <a href="/who-we-are/" data-nav-label="about">About</a>
+      </nav>
+      <div class="header-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN<span class="lang-underline"></span></button>
+          <button type="button" class="lang-btn" data-lang="nl" aria-pressed="false">NL<span class="lang-underline"></span></button>
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR<span class="lang-underline"></span></button>
+        </div>
+        <a href="/#start" class="nav-cta" data-nav-label="contact">Contact</a>
       </div>
-      <a href="/#start" class="nav-cta" data-i18n="navCta">Contact</a>
     </div>
   </div>
 </header>
