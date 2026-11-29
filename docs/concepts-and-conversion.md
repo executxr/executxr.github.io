@@ -26,7 +26,7 @@ Umami rollout validation (29 November 2026): private health and bus passed, wron
 
 The homepage, team page and concept landing page share `/css/site-header.css` for the header, navigation, language controls and brand tokens. Keep menu labels/order in sync across all three HTML files. New marketing pages must load the same Fraunces, Public Sans and IBM Plex Mono font stylesheet as the homepage.
 
-The concept page supports EN/NL/FR through `js/concepts-language.js`, using the existing `executxr-site-lang` preference. Its select options retain stable Dutch CRM values across languages; the form records the consent wording actually displayed. Prices, HubSpot destination and consent-gated analytics are unchanged.
+The concept page supports EN/NL/FR through `js/concepts-language.js`, using the existing `executxr-site-lang` preference. All three pages default to English when no preference is saved. Its select options retain stable Dutch CRM values across languages; the form records the consent wording actually displayed. Prices, HubSpot destination and consent-gated analytics are unchanged.
 
 All public URL slugs are English, independent of the selected content language. The former `/beleef-uw-verhaal/` address remains a static HTML/JavaScript redirect to `/experience-concepts/`; GitHub Pages does not provide a configurable server-side 301 for this path. JavaScript preserves query parameters and maps the previous `#concepten` bookmark to `#concepts`; without JavaScript, refresh/link fallback opens the new canonical page.
 
