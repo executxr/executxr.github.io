@@ -91,13 +91,15 @@
   form.addEventListener('submit',async function(event){
     event.preventDefault();if(sending||!form.reportValidity())return;
     var status=document.getElementById('form-status'),button=form.querySelector('[type=submit]');
-    sending=true;button.disabled=true;button.textContent='Verzenden…';status.textContent='';
+    var language=document.documentElement.lang;
+    var messages=language==='fr'?{sending:'Envoi…',rejected:'Votre demande n’a pas été acceptée. Vérifiez vos coordonnées et réessayez, ou écrivez à hello@executxr.com.',unknown:'Nous ne pouvons pas confirmer la réception. Vos données restent ici. Écrivez à hello@executxr.com pour vérifier si la demande est arrivée.',retry:'Réessayer',resend:'Envoyer à nouveau'}:language==='en'?{sending:'Sending…',rejected:'Your enquiry was not accepted. Check your details and try again, or email hello@executxr.com.',unknown:'We could not confirm receipt. Your details remain here. Email hello@executxr.com to check whether your enquiry arrived.',retry:'Try again',resend:'Send again'}:{sending:'Verzenden…',rejected:'Uw aanvraag is niet aanvaard. Controleer uw gegevens en probeer opnieuw, of mail hello@executxr.com.',unknown:'We konden de ontvangst niet bevestigen. Uw gegevens blijven hier staan. Mail hello@executxr.com als u wilt controleren of de aanvraag aankwam.',retry:'Opnieuw proberen',resend:'Toch opnieuw verzenden'};
+    sending=true;button.disabled=true;button.textContent=messages.sending;status.textContent='';
     var data=new FormData(form),path=safePath();
     var details=['ExecutXR — Beleef uw verhaal','Concept: '+data.get('concept'),'Organisatie: '+data.get('organisation'),'Bron: '+path,'','Vraag: '+(data.get('message')||'(niet ingevuld)')].join('\n');
     var context={pageUri:location.origin+path,pageName:'ExecutXR — Beleef uw verhaal'};
     var cookie=document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
     if(allowed()&&cookie)context.hutk=cookie[1];
-    var payload={fields:['email','firstname','lastname'].map(function(name){return {objectTypeId:'0-1',name:name,value:String(data.get(name)).trim()};}).concat([{objectTypeId:'0-1',name:'message',value:details}]),context:context,legalConsentOptions:{consent:{consentToProcess:true,text:'ExecutXR mag mijn gegevens gebruiken om mijn aanvraag te beantwoorden. Mijn gegevens worden hiervoor in HubSpot verwerkt. Dit is geen nieuwsbriefinschrijving.',communications:[]}}};
+    var payload={fields:['email','firstname','lastname'].map(function(name){return {objectTypeId:'0-1',name:name,value:String(data.get(name)).trim()};}).concat([{objectTypeId:'0-1',name:'message',value:details}]),context:context,legalConsentOptions:{consent:{consentToProcess:true,text:form.querySelector('.check span').textContent,communications:[]}}};
     try{
       var response=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/25692968/6025e8f6-452b-407d-b99f-daebe68a4809',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error('http-'+response.status);
@@ -106,8 +108,8 @@
       if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath','/beleef-uw-verhaal/aanvraag-ontvangen']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
     }catch(error){
       var definite=/^http-/.test(error.message);
-      status.textContent=definite?'Uw aanvraag is niet aanvaard. Controleer uw gegevens en probeer opnieuw, of mail hello@executxr.com.':'We konden de ontvangst niet bevestigen. Uw gegevens blijven hier staan. Mail hello@executxr.com als u wilt controleren of de aanvraag aankwam.';
-      sending=false;button.disabled=false;button.textContent=definite?'Opnieuw proberen':'Toch opnieuw verzenden';
+      status.textContent=definite?messages.rejected:messages.unknown;
+      sending=false;button.disabled=false;button.textContent=definite?messages.retry:messages.resend;
     }
   });
 }());

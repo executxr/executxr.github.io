@@ -56,22 +56,6 @@
   .multi-grid { display: grid; gap: 56px; }
   .multi-grid--2 { grid-template-columns: repeat(2, 1fr); }
 
-  .site-header { position: sticky; top: 0; z-index: 40; background: var(--ink); color: var(--paper); border-bottom: 1px solid var(--border-dark); }
-  .wordmark { color: var(--paper); font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-  .nav { display: flex; gap: 32px; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .nav a { color: var(--muted-on-dark); }
-  .nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { color: var(--paper); }
-  .header-right { display: flex; align-items: center; gap: 16px; }
-  .lang-switch { display: flex; border: 1px solid var(--border-dark-warm); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
-  .lang-btn { width: 46px; background: transparent; border: 0; border-left: 1px solid var(--border-dark-warm); color: var(--paper); font: inherit; letter-spacing: inherit; padding: 11px 0; cursor: pointer; position: relative; }
-  .lang-btn:first-child { border-left: 0; }
-  .lang-underline { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; background: var(--seal-light); opacity: 0; }
-  .lang-btn[aria-pressed="true"] .lang-underline { opacity: 1; }
-  .lang-switch--footer .lang-btn { width: 42px; color: var(--muted-on-dark); padding: 9px 0; }
-  .lang-switch--footer .lang-btn[aria-pressed="true"] { color: var(--paper); }
-  .nav-cta { background: var(--seal); color: var(--paper); padding: 14px 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
-  .nav-cta:hover { background: var(--seal-deep); color: var(--paper); }
-
   .section--intro { background: var(--ink); color: var(--paper); padding: 120px 0; }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--seal-light); margin: 0 0 32px; }
   .intro-h1 { font-family: var(--font-display); font-size: 68px; line-height: 1.05; letter-spacing: -0.026em; font-weight: 700; margin: 0 0 32px; max-width: 18ch; }
@@ -131,6 +115,7 @@
     .container p, .container span, .container a { max-width: none; }
   }
 </style>
+<link rel="stylesheet" href="/css/site-header.css">
 </head>
 <body>
 
@@ -143,7 +128,7 @@
       <a href="../index.html#paths" data-i18n="navPaths">Three paths</a>
       <a href="../index.html#method" data-i18n="navMethod">How we work</a>
       <a href="./" aria-current="page" data-i18n="navTeam">Who you work with</a>
-      <a href="../index.html#measure" data-i18n="navMeasure">How we measure</a>
+      <a href="/beleef-uw-verhaal/" data-i18n="navConcepts">Explore the concepts</a>
       <a href="../index.html#start" data-i18n="navStart">Start</a>
     </nav>
     <div class="header-right">
@@ -258,7 +243,7 @@
       metaTitle: 'Who we are — Executxr',
       metaDescription: 'Meet the core team behind Executxr, and the network of specialists we bring in for every experience programme.',
       skip: 'Skip to content', navLabel: 'Main navigation', langLabel: 'Language',
-      navPaths: 'Three paths', navMethod: 'How we work', navTeam: 'Who you work with', navMeasure: 'How we measure', navStart: 'Start', navCta: 'Talk to us',
+      navConcepts: 'Explore the concepts', navPaths: 'Three paths', navMethod: 'How we work', navTeam: 'Who you work with', navMeasure: 'How we measure', navStart: 'Start', navCta: 'Talk to us',
       core: 'Complex message. Broad audience. We make it land.',
       teamEyebrow: 'Who you work with',
       teamPageH1: 'A core that stays. A network that flexes.',
@@ -281,7 +266,7 @@
       metaTitle: 'Wie we zijn — Executxr',
       metaDescription: "Maak kennis met de vaste kern achter Executxr, en het netwerk van specialisten dat we inschakelen voor elk experience-programma.",
       skip: 'Naar de inhoud', navLabel: 'Hoofdnavigatie', langLabel: 'Taal',
-      navPaths: 'Drie paden', navMethod: 'Werkwijze', navTeam: 'Met wie u werkt', navMeasure: 'Meten', navStart: 'Start', navCta: 'Contact',
+      navConcepts: 'Bekijk de concepten', navPaths: 'Drie paden', navMethod: 'Werkwijze', navTeam: 'Met wie u werkt', navMeasure: 'Meten', navStart: 'Start', navCta: 'Contact',
       core: 'Complexe boodschap. Breed publiek. Wij maken dat ze landt.',
       teamEyebrow: 'Met wie u werkt',
       teamPageH1: 'Een kern die blijft. Een netwerk dat meebeweegt.',
@@ -304,7 +289,7 @@
       metaTitle: 'Qui nous sommes — Executxr',
       metaDescription: "Découvrez le noyau derrière Executxr, et le réseau de spécialistes que nous mobilisons pour chaque programme d'expérience.",
       skip: 'Aller au contenu', navLabel: 'Navigation principale', langLabel: 'Langue',
-      navPaths: 'Trois parcours', navMethod: 'Méthode', navTeam: 'Vos interlocuteurs', navMeasure: 'Mesure', navStart: 'Commencer', navCta: 'Nous contacter',
+      navConcepts: 'Découvrir les concepts', navPaths: 'Trois parcours', navMethod: 'Méthode', navTeam: 'Vos interlocuteurs', navMeasure: 'Mesure', navStart: 'Commencer', navCta: 'Nous contacter',
       core: "Un message complexe. Un vaste public. Nous créons le pont pour vous.",
       teamEyebrow: 'Vos interlocuteurs',
       teamPageH1: "Un noyau stable. Un réseau qui s'adapte.",
