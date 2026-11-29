@@ -2,10 +2,12 @@
 (function () {
   'use strict';
   var key = 'executxr-analytics-consent-v1';
-  var signal = navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true;
+  var signal = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.globalPrivacyControl === true;
   var choice = null;
   try { choice = localStorage.getItem(key); } catch (_) {}
   var loaded = false;
+  var privatePath = /\/(account|auth|login|signin|sign-in|callback|admin|api|reset|verify|unsubscribe)(\/|$)/i;
+  var analyticsQueue = [];
   function allowed() { return choice === 'yes' && !signal; }
   function safePath() {
     var qs = new URLSearchParams();
@@ -17,7 +19,7 @@
     return location.pathname + (qs.size ? '?' + qs.toString() : '');
   }
   function loadAnalytics() {
-    if (!allowed() || loaded) return;
+    if (!allowed() || loaded || privatePath.test(location.pathname)) return;
     // HubSpot also reads window.location independently of setPath. Clean the
     // address before loading any third-party tracker, not just its API input.
     history.replaceState(history.state, '', safePath());
@@ -29,6 +31,32 @@
     script.src = 'https://js-eu1.hs-scripts.com/25692968.js';
     script.async = true; script.defer = true; script.id = 'hs-script-loader';
     document.head.appendChild(script);
+    // Aggregate analytics stays on the organisation's own Land. Never forward
+    // contact fields, arbitrary event data, page titles or private URLs.
+    window.executxrUmamiBeforeSend = function (type, payload) {
+      if (type !== 'event' || !allowed() || !payload || privatePath.test(location.pathname)) return false;
+      if (payload.name && payload.name !== 'enquiry_queued') return false;
+      var url = new URL(location.pathname, location.origin);
+      new URLSearchParams(location.search).forEach(function(value,name){
+        if (['utm_source','utm_medium','utm_campaign','utm_content'].includes(name) && /^[A-Za-z0-9_-]{1,80}$/.test(value)) url.searchParams.set(name,value);
+      });
+      var safe = {website:payload.website,hostname:location.hostname,url:url.pathname+url.search,language:payload.language,screen:payload.screen};
+      if(payload.name) safe.name=payload.name;
+      try { if(document.referrer) safe.referrer=new URL(document.referrer).origin+'/'; } catch(_) {}
+      return safe;
+    };
+    var umamiScript=document.createElement('script');
+    umamiScript.src='https://analytics.executxr.mynimsforest.com/script.js';
+    umamiScript.id='executxr-umami';umamiScript.defer=true;
+    umamiScript.dataset.websiteId='49c60a91-d602-4dd8-a97c-35a6802db9fa';
+    umamiScript.dataset.domains='executxr.com,www.executxr.com';
+    umamiScript.dataset.doNotTrack='true';umamiScript.dataset.excludeHash='true';
+    umamiScript.dataset.fetchCredentials='omit';
+    umamiScript.dataset.beforeSend='executxrUmamiBeforeSend';
+    umamiScript.addEventListener('load',function(){
+      if(window.umami&&allowed()) analyticsQueue.splice(0).forEach(function(name){window.umami.track(name);});
+    });
+    document.head.appendChild(umamiScript);
   }
   var panel;
   function showSettings() {
@@ -38,7 +66,7 @@
     panel.style.cssText = 'position:fixed;bottom:16px;left:16px;right:16px;max-width:650px;z-index:10000;padding:20px;background:#fff;color:#1c1b1a;border:1px solid #827d74;box-shadow:0 4px 20px #0002;font:16px/1.5 Arial,sans-serif';
     var nl = document.documentElement.lang === 'nl';
     var text = document.createElement('p'); text.style.margin='0 0 12px';
-    text.textContent = nl ? 'Met uw toestemming gebruiken we HubSpot om websitebezoeken te meten en, na een aanvraag, aan uw contactprofiel te koppelen. Het formulier werkt ook zonder deze tracking.' : 'With your permission, we use HubSpot to measure website visits and link them to your contact profile after an enquiry. Forms also work without this tracking.';
+    text.textContent = nl ? 'Met uw toestemming meten we bezoekcijfers met Umami op onze eigen infrastructuur. HubSpot kan bezoeken na een aanvraag aan uw contactprofiel koppelen. Het formulier werkt ook zonder tracking.' : 'With your permission, we measure visits with Umami on our own infrastructure. HubSpot can link visits to your contact profile after an enquiry. Forms also work without tracking.';
     panel.appendChild(text);
     [['no',nl?'Zonder tracking':'Without tracking'],['yes',nl?'Tracking toestaan':'Allow tracking']].forEach(function (item) {
       var btn=document.createElement('button');btn.type='button';btn.textContent=item[1];btn.style.cssText='margin:4px 12px 4px 0;padding:10px 14px;background:white;color:#1c1b1a;border:1px solid #827d74;font:inherit;cursor:pointer';
@@ -74,6 +102,7 @@
       var response=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/25692968/6025e8f6-452b-407d-b99f-daebe68a4809',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error('http-'+response.status);
       form.hidden=true;var success=document.getElementById('form-success');success.hidden=false;success.focus();
+      if(allowed()) { if(window.umami)window.umami.track('enquiry_queued');else if(analyticsQueue.length<5)analyticsQueue.push('enquiry_queued'); }
       if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath','/beleef-uw-verhaal/aanvraag-ontvangen']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
     }catch(error){
       var definite=/^http-/.test(error.message);
