@@ -20,3 +20,9 @@ The connector exposes organisation-scoped `read stats|pages|referrers|campaigns|
 Validation: desktop/mobile layout; mocked HubSpot rejection and success; form contents retained on error; success shown only after accepted response; no analytics script before consent; private query/hash filtering. A live invalid-email probe unexpectedly returned HTTP200; CRM lookups for the two QA addresses returned404. Do not treat that probe as rejected, a verified contact, or a real conversion. Successful live delivery must be verified against an actual submission in HubSpot; do not describe mocked acceptance as a real CRM conversion.
 
 Umami rollout validation (29 November 2026): private health and bus passed, wrong-organisation reads returned403, anonymous reporting redirected to IAMnim, unbound callback returned403, public script loaded, and a private database dump restored into an isolated temporary database with matching website and row counts. Browser QA passed no-consent/revocation/GPC handling, rejected-form/no-conversion, accepted mocked-form event, and filtering of private inputs. Mocked form success does not write a real HubSpot contact.
+
+### Shared site design
+
+The homepage, team page and concept landing page share `/css/site-header.css` for the header, navigation, language controls and brand tokens. Keep menu labels/order in sync across all three HTML files. New marketing pages must load the same Fraunces, Public Sans and IBM Plex Mono font stylesheet as the homepage.
+
+The concept page supports EN/NL/FR through `js/concepts-language.js`, using the existing `executxr-site-lang` preference. Its select options retain stable Dutch CRM values across languages; the form records the consent wording actually displayed. Prices, HubSpot destination and consent-gated analytics are unchanged.

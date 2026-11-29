@@ -82,23 +82,6 @@
   .multi-grid--2 { grid-template-columns: repeat(2, 1fr); }
   .multi-grid--3 { grid-template-columns: repeat(3, 1fr); }
 
-  /* Header */
-  .site-header { position: sticky; top: 0; z-index: 40; background: var(--ink); color: var(--paper); border-bottom: 1px solid var(--border-dark); }
-  .wordmark { color: var(--paper); font-family: var(--font-display); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
-  .nav { display: flex; gap: 32px; align-items: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .nav a { color: var(--muted-on-dark); }
-  .nav a:hover, .nav a:focus-visible { color: var(--paper); }
-  .header-right { display: flex; align-items: center; gap: 16px; }
-  .lang-switch { display: flex; border: 1px solid var(--border-dark-warm); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; }
-  .lang-btn { width: 46px; background: transparent; border: 0; border-left: 1px solid var(--border-dark-warm); color: var(--paper); font: inherit; letter-spacing: inherit; padding: 11px 0; cursor: pointer; position: relative; }
-  .lang-btn:first-child { border-left: 0; }
-  .lang-underline { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 2px; background: var(--seal-light); opacity: 0; }
-  .lang-btn[aria-pressed="true"] .lang-underline { opacity: 1; }
-  .lang-switch--footer .lang-btn { width: 42px; color: var(--muted-on-dark); padding: 9px 0; }
-  .lang-switch--footer .lang-btn[aria-pressed="true"] { color: var(--paper); }
-  .nav-cta { background: var(--seal); color: var(--paper); padding: 14px 22px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; }
-  .nav-cta:hover { background: var(--seal-deep); color: var(--paper); }
-
   /* Hero */
   .section--hero { background: var(--ink); color: var(--paper); padding: 140px 0 0; }
   .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--seal-light); margin: 0 0 44px; }
@@ -314,6 +297,7 @@
     .container p, .container span, .container li, .container a { max-width: none; }
   }
 </style>
+<link rel="stylesheet" href="/css/site-header.css">
 </head>
 <body>
 
