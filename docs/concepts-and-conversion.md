@@ -1,6 +1,6 @@
 # Experience concepts and enquiries
 
-Public page: `/beleef-uw-verhaal/`, linked from the homepage in EN/NL/FR navigation. Owner authorized direct publication on 27 November 2026. ExecutXR branding only.
+Public page: `/experience-concepts/`, linked from the homepage in EN/NL/FR navigation. Owner authorized direct publication on 27 November 2026. ExecutXR branding only.
 
 - Digital conversation concept: indicative EUR10,000.
 - Interactive reconstruction, with Rupelmonde Castle as example: indicative EUR30,000. This is an example budget, not the historical project's price.
@@ -9,7 +9,7 @@ Public page: `/beleef-uw-verhaal/`, linked from the homepage in EN/NL/FR navigat
 
 The native enquiry form submits to existing HubSpot portal25692968/form6025e8f6-452b-407d-b99f-daebe68a4809. Email and name use existing contact fields. Organisation, concept, question and sanitized campaign source are recorded in the submission's message field. Organisation text is not an automatic CRM company association. A submission does not subscribe someone to marketing.
 
-Optional HubSpot visit tracking and Umami aggregate analytics load only after opt-in; DNT/GPC disables both. Preferences can be reopened from the footer. Only bounded UTM source/medium/campaign/content values are passed from the query; arbitrary query strings and fragments are excluded. Following a successful form response, opted-in visitors are identified and a virtual `/beleef-uw-verhaal/aanvraag-ontvangen` pageview is recorded. HubSpot form submissions remain the enquiry source of truth. Clicks/visits are not enquiries or signed sales. No Enterprise custom-event entitlement is assumed.
+Optional HubSpot visit tracking and Umami aggregate analytics load only after opt-in; DNT/GPC disables both. Preferences can be reopened from the footer. Only bounded UTM source/medium/campaign/content values are passed from the query; arbitrary query strings and fragments are excluded. Following a successful form response, opted-in visitors are identified and a virtual `/experience-concepts/enquiry-received` pageview is recorded. HubSpot form submissions remain the enquiry source of truth. Clicks/visits are not enquiries or signed sales. No Enterprise custom-event entitlement is assumed.
 
 Umami runs on the active ExecutXR Land discovered through Land Registry (`executxr`, native Land inside the planet-one Incus instance). Its PostgreSQL database, upstream application and first-party `nimsforestumami` connector are managed through `organization-core`. The website remains on GitHub Pages. The reporting console is https://analytics.executxr.mynimsforest.com/ and requires IAMnim organisation-admin access. The private integration credential is in Mycelium, never in website source.
 
@@ -26,3 +26,5 @@ Umami rollout validation (29 November 2026): private health and bus passed, wron
 The homepage, team page and concept landing page share `/css/site-header.css` for the header, navigation, language controls and brand tokens. Keep menu labels/order in sync across all three HTML files. New marketing pages must load the same Fraunces, Public Sans and IBM Plex Mono font stylesheet as the homepage.
 
 The concept page supports EN/NL/FR through `js/concepts-language.js`, using the existing `executxr-site-lang` preference. Its select options retain stable Dutch CRM values across languages; the form records the consent wording actually displayed. Prices, HubSpot destination and consent-gated analytics are unchanged.
+
+All public URL slugs are English, independent of the selected content language. The former `/beleef-uw-verhaal/` address remains a static HTML/JavaScript redirect to `/experience-concepts/`; GitHub Pages does not provide a configurable server-side 301 for this path. JavaScript preserves query parameters and maps the previous `#concepten` bookmark to `#concepts`; without JavaScript, refresh/link fallback opens the new canonical page.

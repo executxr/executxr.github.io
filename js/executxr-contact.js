@@ -105,7 +105,7 @@
       if(!response.ok)throw new Error('http-'+response.status);
       form.hidden=true;var success=document.getElementById('form-success');success.hidden=false;success.focus();
       if(allowed()) { if(window.umami)window.umami.track('enquiry_queued');else if(analyticsQueue.length<5)analyticsQueue.push('enquiry_queued'); }
-      if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath','/beleef-uw-verhaal/aanvraag-ontvangen']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
+      if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath','/experience-concepts/enquiry-received']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
     }catch(error){
       var definite=/^http-/.test(error.message);
       status.textContent=definite?messages.rejected:messages.unknown;
