@@ -2,6 +2,9 @@
 (function () {
   'use strict';
   var copy = [
+    ['Optioneel: tweedelijns technische ondersteuning. Scope en beschikbaarheid worden in uw offerte vastgelegd.', 'Optional: second-line technical support, with scope and availability agreed in your quote.', 'En option : assistance technique de deuxième niveau, avec périmètre et disponibilité définis dans votre devis.'],
+    ['Tweedelijns technische ondersteuning toevoegen (optioneel)', 'Add second-line technical support (optional)', 'Ajouter une assistance technique de deuxième niveau (facultatif)'],
+    ['Voor problemen die escalatie vragen, kunt u tweedelijns technische ondersteuning aan uw hostingaanvraag toevoegen.', 'For issues that need escalation, second-line technical support can be added to your hosting request.', 'Pour les problèmes nécessitant une escalade, vous pouvez ajouter une assistance technique de deuxième niveau à votre demande d’accompagnement.'],
     ['Hospitality & professionele hosts', 'Hospitality & professional hosts', 'Accueil et accompagnement VR'],
     ['Sterke ervaringen', 'Great experiences', 'Les grandes expériences'],
     ['verdienen sterke hosts.', 'need great hosts.', 'méritent un accueil professionnel.'],
