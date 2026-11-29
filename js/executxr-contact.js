@@ -95,8 +95,12 @@
     var messages=language==='fr'?{sending:'Envoi…',rejected:'Votre demande n’a pas été acceptée. Vérifiez vos coordonnées et réessayez, ou écrivez à hello@executxr.com.',unknown:'Nous ne pouvons pas confirmer la réception. Vos données restent ici. Écrivez à hello@executxr.com pour vérifier si la demande est arrivée.',retry:'Réessayer',resend:'Envoyer à nouveau'}:language==='en'?{sending:'Sending…',rejected:'Your enquiry was not accepted. Check your details and try again, or email hello@executxr.com.',unknown:'We could not confirm receipt. Your details remain here. Email hello@executxr.com to check whether your enquiry arrived.',retry:'Try again',resend:'Send again'}:{sending:'Verzenden…',rejected:'Uw aanvraag is niet aanvaard. Controleer uw gegevens en probeer opnieuw, of mail hello@executxr.com.',unknown:'We konden de ontvangst niet bevestigen. Uw gegevens blijven hier staan. Mail hello@executxr.com als u wilt controleren of de aanvraag aankwam.',retry:'Opnieuw proberen',resend:'Toch opnieuw verzenden'};
     sending=true;button.disabled=true;button.textContent=messages.sending;status.textContent='';
     var data=new FormData(form),path=safePath();
-    var details=['ExecutXR — Beleef uw verhaal','Concept: '+data.get('concept'),'Organisatie: '+data.get('organisation'),'Bron: '+path,'','Vraag: '+(data.get('message')||'(niet ingevuld)')].join('\n');
-    var context={pageUri:location.origin+path,pageName:'ExecutXR — Beleef uw verhaal'};
+    var enquiryName=document.body.dataset.enquiryName||'Experience concepts';
+    var details=['ExecutXR — '+enquiryName,'Concept: '+data.get('concept'),'Organisatie: '+data.get('organisation'),'Bron: '+path,'','Vraag: '+(data.get('message')||'(niet ingevuld)')].join('\n');
+    [['rental_quantity','Headsets'],['rental_dates','Dates / period'],['rental_location','Location']].forEach(function(field){
+      if(data.has(field[0])) details+='\n'+field[1]+': '+String(data.get(field[0])).trim();
+    });
+    var context={pageUri:location.origin+path,pageName:'ExecutXR — '+enquiryName};
     var cookie=document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/);
     if(allowed()&&cookie)context.hutk=cookie[1];
     var payload={fields:['email','firstname','lastname'].map(function(name){return {objectTypeId:'0-1',name:name,value:String(data.get(name)).trim()};}).concat([{objectTypeId:'0-1',name:'message',value:details}]),context:context,legalConsentOptions:{consent:{consentToProcess:true,text:form.querySelector('.check span').textContent,communications:[]}}};
@@ -105,7 +109,7 @@
       if(!response.ok)throw new Error('http-'+response.status);
       form.hidden=true;var success=document.getElementById('form-success');success.hidden=false;success.focus();
       if(allowed()) { if(window.umami)window.umami.track('enquiry_queued');else if(analyticsQueue.length<5)analyticsQueue.push('enquiry_queued'); }
-      if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath','/experience-concepts/enquiry-received']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
+      if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath',location.pathname.replace(/\/$/,'')+'/enquiry-received']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
     }catch(error){
       var definite=/^http-/.test(error.message);
       status.textContent=definite?messages.rejected:messages.unknown;
