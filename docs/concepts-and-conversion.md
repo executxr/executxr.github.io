@@ -68,12 +68,22 @@ Owner clarification: in addition to the included briefing/preparation, second-li
 
 ### Shared navigation
 
-Primary navigation groups the three formats under Experiences, science communication and heritage under Applications, and rental and hospitality under Services, with direct How we work, About and Contact links. The compact mobile header opens the same navigation and language controls. Disclosures use native details/summary; JavaScript adds single-open behaviour, outside-click/Escape handling, current-page highlighting and mobile expansion. Without JavaScript, links remain available.
+Primary navigation groups the three formats under Experiences, science communication, heritage and family discovery under Applications, and rental and hospitality under Services, with direct How we work, About and Contact links. The compact mobile header opens the same navigation and language controls. Disclosures use native details/summary; JavaScript adds single-open behaviour, outside-click/Escape handling, current-page highlighting and mobile expansion. Without JavaScript, links remain available.
 
 Edit `_includes/site-header.html` for markup, `css/site-header.css` for styling and `js/site-navigation.js` for interaction/navigation labels. Run `python3 scripts/sync-site-header.py` to update the static marketing pages, then `python3 scripts/sync-site-header.py --check`. The shared script observes the page's existing language selection rather than introducing a separate preference.
 
 ## Application areas
 
-Navigation separates formats (Experiences), audience needs (Applications) and practical delivery support (Services). Applications contains science communication and `/heritage-collections/`; Services contains only headset rental and hospitality. “Applications” is the current working label and can change without changing the page URLs.
+Navigation separates formats (Experiences), audience needs (Applications) and practical delivery support (Services). Applications contains science communication, `/heritage-collections/` and `/family-kids/`; Services contains only headset rental and hospitality. “Applications” is the current working label and can change without changing the page URLs.
 
 The heritage page focuses on stored collections, archive material, wider audiences and outreach beyond museum walls. It does not assert a universal 95% storage figure: this varies by collection. Existing sourced Rupelmonde illustration retains its attribution. Its enquiry uses the shared consent-gated HubSpot form and analytics, with a stable Heritage and collections source label.
+
+### Family and kids
+
+`/family-kids/` is an application page for games, inspiration and demos at festivals, museums and family events. Owner-provided FTI example: 150 m² combining tablets, VR headsets and regular smart TVs. No invented price, attendance, venue or outcome. Existing Mercator tablet photo is captioned as Mercator, not as FTI. Tablets are part of a discovery zone, not a standalone rental offer. Activities and guidance are matched to audience ages. Page links to science communication and uses the shared form, consent and telemetry with stable Family and kids source attribution.
+
+### Landing-page tracking coverage
+
+All nine offer/application landing pages have the native HubSpot enquiry form: concept overview, three concepts, three applications, headset rental and hospitality. The homepage uses the same HubSpot form through its embed; its `onFormSubmitted` callback now triggers the same consent-gated `enquiry_queued` Umami event and `/enquiry-received` HubSpot virtual pageview. Native forms trigger these only after an accepted API response. Rejected requests do not count. Pageviews and conversion analytics require analytics consent and respect DNT/GPC; forms work without analytics. The About page links to the homepage contact form and has page analytics, but is not a separate enquiry landing page.
+
+Homepage embed callback semantics follow [HubSpot's legacy form documentation](https://developers.hubspot.com/docs/cms/start-building/features/forms/legacy-forms#embed-code-callbacks): `onFormSubmitted` runs after completion. The existing homepage uses the v2 embed; no form-editor migration is made.

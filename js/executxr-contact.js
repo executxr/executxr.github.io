@@ -85,6 +85,16 @@
   }
   loadAnalytics();
   if (!choice && !signal) showSettings();
+  function trackEnquiry(email) {
+    if (!allowed()) return;
+    if(window.umami)window.umami.track('enquiry_queued');else if(analyticsQueue.length<5)analyticsQueue.push('enquiry_queued');
+    window._hsq=window._hsq||[];
+    if(email)window._hsq.push(['identify',{email:email}]);
+    window._hsq.push(['setPath',location.pathname.replace(/\/$/,'')+'/enquiry-received']);
+    window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);
+  }
+  // The homepage embed emits this only from HubSpot's accepted-submission callback.
+  window.addEventListener('executxr:enquiry-accepted',function(){trackEnquiry();});
   var form=document.getElementById('concept-form');if(!form)return;
   document.querySelectorAll('[data-concept]').forEach(function(link){link.addEventListener('click',function(){form.elements.concept.value=link.dataset.concept;});});
   var sending=false;
@@ -108,8 +118,7 @@
       var response=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/25692968/6025e8f6-452b-407d-b99f-daebe68a4809',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
       if(!response.ok)throw new Error('http-'+response.status);
       form.hidden=true;var success=document.getElementById('form-success');success.hidden=false;success.focus();
-      if(allowed()) { if(window.umami)window.umami.track('enquiry_queued');else if(analyticsQueue.length<5)analyticsQueue.push('enquiry_queued'); }
-      if(allowed()) {window._hsq=window._hsq||[];window._hsq.push(['identify',{email:String(data.get('email')).trim()}]);window._hsq.push(['setPath',location.pathname.replace(/\/$/,'')+'/enquiry-received']);window._hsq.push(['trackPageView']);window._hsq.push(['setPath',safePath()]);}
+      trackEnquiry(String(data.get('email')).trim());
     }catch(error){
       var definite=/^http-/.test(error.message);
       status.textContent=definite?messages.rejected:messages.unknown;
